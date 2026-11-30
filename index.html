@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataformas Operativas — cómo funciona una computadora por dentro</title>
+<meta name="description" content="Siete módulos interactivos para entender cómo funciona una computadora por dentro: capas, procesador, interrupciones, cambio de contexto, memoria, modelo OSI y Active Directory.">
+<meta name="theme-color" content="#07040d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307040d'/%3E%3Cpath d='M4 4h20l4 4v20H8l-4-4z' fill='%23fcee0a'/%3E%3Cpath d='M11 11h10v4H15v2h6v4H11z' fill='%2307040d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip" href="#capas">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Plataformas Operativas, inicio">PLATAFORMAS<i>//</i>OPERATIVAS</a>
+    <nav class="nav" aria-label="Módulos">
+      <a href="#capas"><b>01</b>Capas</a>
+      <a href="#cpu"><b>02</b>CPU</a>
+      <a href="#irq"><b>03</b>Interrupciones</a>
+      <a href="#ctx"><b>04</b>Contexto</a>
+      <a href="#mem"><b>05</b>Memoria</a>
+      <a href="#osi"><b>06</b>Red OSI</a>
+      <a href="#ad"><b>07</b>Dominio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="h-hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1 id="h-hero" aria-label="Plataformas operativas">
+        <span class="glitch" data-t="PLATAFORMAS" aria-hidden="true">PLATAFORMAS</span>
+        <span class="glitch l2" data-t="OPERATIVAS" aria-hidden="true">OPERATIVAS</span>
+      </h1>
+      <p class="lede">Cada vez que tocas la pantalla, una ciudad invisible de capas, relojes y señales de alarma se pone a trabajar. Aquí la recorres de arriba abajo con máquinas que puedes tocar, sin saber nada de antemano.</p>
+      <div class="btn-row">
+        <a class="btn" href="#capas">Iniciar descenso
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
+        <a class="btn btn--ghost" href="#cpu">Ir al simulador de CPU</a>
+      </div>
+      <p class="hero-meta"><span><b>7</b> módulos interactivos</span><span><b>8</b> PDF de investigación</span><span>CUCEA · Universidad de Guadalajara</span></p>
+    </div>
+    <div class="hud" aria-hidden="true">
+      <div class="hud-stack" id="heroStack"></div>
+      <div class="log" id="heroLog"></div>
+    </div>
+  </div>
+</section>
+
+<noscript><div class="wrap"><p style="padding:24px 0;color:var(--yellow)">Esta página usa JavaScript para sus simuladores. Los PDF de la sección final contienen todo el contenido.</p></div></noscript>
+
+<!-- ================= 01 CAPAS ================= -->
+<section class="band" id="capas" aria-labelledby="h-capas">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-capas" class="wipe rv">Un clic, seis <em>capas</em></h2>
+      <p class="lede rv">Una computadora no es una sola cosa: es una pila de capas, y cada capa solo le habla a la de al lado. El programador de un videojuego no piensa en transistores, y el transistor no sabe que existe un videojuego.</p>
+    </div>
+
+    <div class="layers rv">
+      <div>
+        <ol class="stack" id="stackList" aria-label="Capas del sistema de cómputo"></ol>
+      </div>
+      <div class="panel cut detail" id="detail" aria-live="polite"></div>
+    </div>
+
+    <div class="panel cut panel--sun walkbox rv" style="margin-top:clamp(24px,3vw,40px)">
+      <h3>Sigue un clic hasta el fondo</h3>
+      <p class="muted" style="margin:0">Imagina que consultas tu saldo en la app de tu banco. Pulsa el botón y mira por qué capas pasa tu petición, y cómo regresa la respuesta.</p>
+      <div class="btn-row">
+        <button class="btn btn--sm" id="walkBtn" type="button">Reproducir el clic</button>
+      </div>
+      <div class="narr" id="narr" aria-live="polite">Pulsa «Reproducir el clic».</div>
+    </div>
+
+    <div class="duo rv">
+      <div class="panel cut">
+        <h3>El sistema operativo miente (para ayudarte)</h3>
+        <p>Es la única capa que habla directo con el hardware, y su trabajo es <span class="term">ocultarlo</span>. Tú ves archivos, procesos y memoria continua; por debajo hay sectores de disco, tiempo de CPU repartido y direcciones físicas.</p>
+        <p class="muted" style="margin:0">Dos oficios a la vez: <b>máquina extendida</b> (te da abstracciones simples) y <b>administrador de recursos</b> (reparte CPU, memoria y dispositivos entre programas que compiten).</p>
+      </div>
+      <div class="panel cut panel--hot">
+        <h3>Dos formas de repartir</h3>
+        <ul>
+          <li><span class="term">Multiplexión por tiempo</span>: los programas se turnan la CPU, uno por uno, tan rápido que parece simultáneo.</li>
+          <li><span class="term">Multiplexión por espacio</span>: cada programa recibe su propio pedazo de memoria al mismo tiempo.</li>
+        </ul>
+        <p class="muted" style="margin:10px 0 0">Todo esto se apoya en <a href="#irq">las interrupciones</a>, que son el tema que sigue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 CPU ================= -->
+<section class="band band--alt" id="cpu" aria-labelledby="h-cpu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-cpu" class="wipe rv">Dentro del <em>procesador</em></h2>
+      <p class="lede rv">En 1945 John von Neumann propuso una idea simple que seguimos usando: guardar el programa en la misma memoria que los datos. Un procesador solo hace tres cosas en bucle: buscar una instrucción, entenderla y ejecutarla.</p>
+    </div>
+
+    <div class="von rv">
+      <div><h3>Procesador</h3><p>El cerebro. Tiene una unidad de control (manda) y una unidad aritmético-lógica (calcula).</p></div>
+      <div><h3>Memoria principal</h3><p>Donde viven programas y datos mientras hay corriente. Es volátil: se borra al apagar.</p></div>
+      <div><h3>Módulos de E/S</h3><p>Conectan teclado, disco, pantalla, red. Son los sentidos y las manos de la máquina.</p></div>
+      <div><h3>Bus del sistema</h3><p>Los cables por donde viajan direcciones, datos y órdenes entre las tres piezas.</p></div>
+    </div>
+
+    <div class="panel cut panel--sun sim rv" id="sim">
+      <div class="sim-top">
+        <h3 style="margin:0">Simulador: sumar 3 + 2</h3>
+        <div class="phases" id="phases" aria-label="Fase actual del ciclo">
+          <span class="phase" data-p="fetch">Buscar</span>
+          <span class="phase" data-p="decode">Decodificar</span>
+          <span class="phase" data-p="exec">Ejecutar</span>
+          <span class="phase hot" data-p="irq">Interrupción</span>
+        </div>
+        <span class="modechip" id="modechip">MODO USUARIO</span>
+      </div>
+      <p class="muted" style="margin:0;max-width:78ch">Programa real del trabajo «Ciclo de instrucción»: carga el valor de la dirección 940, le suma el de la 941 y guarda el resultado en la 941. Las direcciones están en hexadecimal. Pulsa <b>Paso</b> y mira qué registro se enciende.</p>
+
+      <div class="machine">
+        <div class="cpu">
+          <div class="regs">
+            <div class="reg" id="g-pc"><label>PC · contador de programa</label><output id="r-pc">0300</output></div>
+            <div class="reg" id="g-ir"><label>IR · registro de instrucción</label><output id="r-ir">----</output></div>
+            <div class="reg" id="g-mar"><label>MAR · dirección de memoria</label><output id="r-mar">----</output></div>
+            <div class="reg" id="g-mdr"><label>MDR · dato de memoria</label><output id="r-mdr">----</output></div>
+            <div class="reg" id="g-ac"><label>AC · acumulador</label><output id="r-ac">0000</output></div>
+            <div class="reg" id="g-psw"><label>PSW · palabra de estado</label><output id="r-psw">USR</output></div>
+          </div>
+          <div class="alu" id="alu"><span>ALU</span><b id="aluTxt">en espera</b></div>
+          <div class="bus" id="bus" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="sim-side">
+          <table class="memtab" aria-label="Memoria principal">
+            <thead><tr><th>Dir.</th><th>Contenido</th><th>Significa</th></tr></thead>
+            <tbody id="memBody"></tbody>
+          </table>
+          <div>
+            <div class="panel-title">Pila del sistema</div>
+            <div class="stackmem" id="stackmem"><div class="empty">(vacía)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel cut say" id="say" aria-live="polite" style="padding:14px 18px">Todo listo. El PC apunta a la dirección 0300.</div>
+      <div class="ctrl">
+        <button class="btn btn--sm" id="cStep" type="button">Paso</button>
+        <button class="btn btn--sm btn--ghost" id="cRun" type="button">Ejecutar solo</button>
+        <button class="btn btn--sm btn--hot" id="cIrq" type="button">Pulsar una tecla (interrupción)</button>
+        <button class="btn btn--sm btn--ghost" id="cReset" type="button">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="regdefs rv">
+      <div><b>PC</b><p>Contador de programa: la dirección de la <em>siguiente</em> instrucción. Sube de 1 en 1, salvo que haya un salto.</p></div>
+      <div><b>IR</b><p>Registro de instrucción: la instrucción que se acaba de traer de la memoria.</p></div>
+      <div><b>PSW</b><p>Palabra de estado: banderas del último resultado (cero, negativo, desbordamiento), si las interrupciones están permitidas, y si estás en modo usuario o núcleo.</p></div>
+      <div><b>SP</b><p>Puntero de pila: señala la pila del sistema, un montón de «notas pegadas» donde se guarda por dónde ibas.</p></div>
+    </div>
+
+    <div class="bottleneck rv">
+      <div>
+        <h3>El cuello de botella</h3>
+        <p>Como instrucciones y datos comparten el mismo bus, la CPU no puede traer una instrucción y un dato <em>a la vez</em>: tienen que turnarse por el mismo carril. Y la CPU es mucho más rápida que la memoria, así que se queda esperando.</p>
+        <p class="muted" style="margin:0">Los diseños modernos lo atenúan con cachés de varios niveles, buses más anchos, segmentación (<em>pipelining</em>) y varios núcleos. La <a href="#mem">memoria</a> es justo ese remedio.</p>
+      </div>
+      <div class="bn-fig" aria-hidden="true">
+        
+        <div class="bn-lane"><span>bus</span><div><i class="ins" style="animation-delay:0s"></i><i class="dat" style="animation-delay:1.2s"></i></div></div>
+        <div style="display:flex;gap:16px;margin-top:10px"><span><i style="display:inline-block;width:10px;height:10px;background:var(--yellow);margin-right:6px"></i>instrucción</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--cyan);margin-right:6px"></i>dato</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 INTERRUPCIONES ================= -->
+<section class="band" id="irq" aria-labelledby="h-irq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-irq" class="wipe rv">Interrupciones: el <em>timbre</em> del procesador</h2>
+      <p class="lede rv">Estás cocinando y esperas una llamada. Puedes quedarte mirando el teléfono sin hacer nada, o seguir cocinando y atender cuando suene. Las interrupciones son el timbre: permiten que la CPU trabaje y que los dispositivos la llamen solo cuando la necesitan.</p>
+    </div>
+
+    <div class="panel cut panel--hot rv" id="pollBox">
+      <h3>Esperar mirando vs. esperar con timbre</h3>
+      <p class="muted" style="margin:0 0 14px">Un programa pide leer del disco, que es muchísimo más lento que la CPU. Esquema ilustrativo, sin escala real.</p>
+      <div class="poll" id="poll">
+        <div class="poll-lane"><span>Sin interrupciones</span>
+          <div class="poll-bar"><span class="c" style="--w:12%">cálculo</span><span class="w" style="--w:68%">CPU esperando al disco, sin hacer nada</span><span class="c" style="--w:20%">sigue</span></div></div>
+        <div class="poll-lane"><span>Con interrupciones</span>
+          <div class="poll-bar"><span class="c" style="--w:12%">cálculo</span><span class="c" style="--w:68%;background:var(--green)">hace otras tareas mientras el disco trabaja</span><span class="io" style="--w:2%"></span><span class="c" style="--w:18%">sigue</span></div></div>
+      </div>
+      <div class="btn-row" style="margin-top:14px"><button class="btn btn--sm" id="pollBtn" type="button">Reproducir</button><span class="poll-sum">Con timbre, el tiempo muerto <b>se aprovecha</b>.</span></div>
+    </div>
+
+    <div class="irq-steps">
+      <div class="rv">
+        <h3>Los 12 pasos de una interrupción</h3>
+        <div class="legend"><span><i style="background:var(--cyan)"></i>hardware, lo hace la máquina sola</span><span><i style="background:var(--yellow)"></i>software, código del núcleo</span></div>
+        <ol class="steps" id="irqSteps"></ol>
+        <div class="btn-row" style="margin-top:12px"><button class="btn btn--sm btn--hot" id="irqPlay" type="button">Recorrer los 12 pasos</button></div>
+      </div>
+      <div class="panel cut step-detail rv" id="stepDetail" aria-live="polite"></div>
+    </div>
+
+    <div class="classes rv">
+      <div><h4>De programa</h4><p>Algo salió mal al ejecutar: dividir entre cero, una instrucción ilegal, tocar memoria que no es tuya.</p></div>
+      <div><h4>De temporizador</h4><p>Un reloj interno avisa cada cierto tiempo. Así el sistema operativo evita que un programa se quede con la CPU para siempre.</p></div>
+      <div><h4>De E/S</h4><p>Un dispositivo avisa que terminó (el disco leyó, llegó un paquete) o que falló.</p></div>
+      <div><h4>De falla de hardware</h4><p>Se cayó la energía o hubo un error de paridad en la memoria.</p></div>
+    </div>
+
+    <div class="prio rv">
+      <div class="prio-top">
+        <div>
+          <h3>¿Y si suenan tres timbres a la vez?</h3>
+          <p class="muted" style="margin:0">La impresora llama en t = 10, comunicaciones en t = 15 y el disco en t = 20. Cada rutina necesita 10 unidades de tiempo. Arrastra la línea amarilla.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Modo de atención">
+          <button type="button" id="mPrio" aria-pressed="true">Con prioridades</button>
+          <button type="button" id="mSeq" aria-pressed="false">Una por una</button>
+        </div>
+      </div>
+      <div class="tl" id="tl"></div>
+      <label class="sr" for="tlRange">Tiempo de la simulación</label>
+      <input type="range" id="tlRange" min="0" max="45" step="0.5" value="0">
+      <div class="tl-read">
+        <div><label>Ejecutando</label><output id="tlRun">—</output></div>
+        <div><label>En pila / esperando</label><output id="tlQ">—</output></div>
+        <div><label>Espera de comunicaciones</label><output id="tlWait">—</output></div>
+      </div>
+      <p class="muted" style="margin:0;max-width:78ch">Con prioridades, la de comunicaciones (más urgente) interrumpe a la impresora y no espera nada; la impresora termina al final. Una por una es más simple, pero la urgente aguanta cola. Es el ejemplo del Stallings que el curso usa en clase.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 CONTEXTO ================= -->
+<section class="band band--yellow" id="ctx" aria-labelledby="h-ctx">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-ctx" class="wipe rv">Cambio de <em>contexto</em></h2>
+      <p class="lede rv">Imagina un videojuego con dos personajes y un solo mando. Para cambiar de uno a otro, el juego guarda dónde estaba el primero (su vida, su posición) y carga lo del segundo. Eso hace el sistema operativo con los programas: se llama <b>cambio de contexto</b>, y lo que guarda se llama <b>PCB</b>, el bloc de notas de cada proceso.</p>
+    </div>
+
+    <div class="panel cut swim rv" id="swimBox">
+      <svg viewBox="0 0 760 250" role="img" aria-label="Diagrama de cambio de contexto entre el proceso P0, el sistema operativo y el proceso P1">
+        <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#18102a"/><line x1="0" y1="0" x2="0" y2="8" stroke="#55397f" stroke-width="2"/></pattern></defs>
+        <text class="lane-l" x="0" y="62">Proceso P0</text>
+        <text class="lane-l" x="0" y="147">Sist. operativo</text>
+        <text class="lane-l" x="0" y="232">Proceso P1</text>
+        <g transform="translate(120,0)">
+          <rect x="0" y="40" width="130" height="34" fill="#12e8f5"/><text class="box-l" x="10" y="61">P0 ejecuta</text>
+          <rect x="130" y="40" width="300" height="34" class="hatch"/>
+          <rect x="430" y="40" width="190" height="34" fill="#12e8f5"/><text class="box-l" x="440" y="61">P0 reanuda</text>
+          <rect x="130" y="125" width="100" height="34" fill="#ff2e74"/><text class="box-l" x="138" y="139">guarda PCB0</text><text class="box-l" x="138" y="151">carga PCB1</text>
+          <rect x="330" y="125" width="100" height="34" fill="#ff2e74"/><text class="box-l" x="338" y="139">guarda PCB1</text><text class="box-l" x="338" y="151">carga PCB0</text>
+          <rect x="0" y="210" width="230" height="34" class="hatch"/>
+          <rect x="230" y="210" width="100" height="34" fill="#fcee0a"/><text class="box-l" x="240" y="231">P1 ejecuta</text>
+          <rect x="330" y="210" width="290" height="34" class="hatch"/>
+          <text class="ev-l" x="130" y="18" text-anchor="middle">① interrupción o</text><text class="ev-l" x="130" y="32" text-anchor="middle">llamada al sistema</text>
+          <text class="ev-l" x="330" y="18" text-anchor="middle">③ se acaba el quantum,</text><text class="ev-l" x="330" y="32" text-anchor="middle">bloqueo o E/S</text>
+          <line id="swCur" class="swim-cursor" x1="0" y1="2" x2="0" y2="248"/>
+        </g>
+      </svg>
+      <p class="swim-cap" id="swCap" aria-live="polite">Las áreas rayadas son procesos esperando sin CPU.</p>
+      <div class="btn-row"><button class="btn btn--sm" id="swPlay" type="button">Reproducir</button></div>
+    </div>
+
+    <div class="ctx-cols">
+      <div class="rv">
+        <h3>No es lo mismo atender que cambiar</h3>
+        <table class="vs">
+          <thead><tr><th></th><th>Atender interrupción</th><th>Cambio de contexto</th></tr></thead>
+          <tbody>
+            <tr><td>Cambia de proceso</td><td>No, normalmente vuelve al mismo</td><td>Sí</td></tr>
+            <tr><td>Qué guarda</td><td>Lo mínimo: PC y estado</td><td>El contexto completo, con mapa de memoria</td></tr>
+            <tr><td>Quién lo hace</td><td>Hardware y rutina de entrada</td><td>El planificador del núcleo</td></tr>
+            <tr><td>Frecuencia</td><td>Muy alta</td><td>Menor o igual</td></tr>
+            <tr><td>Costo</td><td>Bajo</td><td>Más alto: deja la caché «fría»</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px"><b>Toda interrupción exige cambiar de modo; solo algunas terminan en cambio de contexto.</b> La interrupción es el momento en que el núcleo recupera el control, y ahí el planificador decide.</p>
+      </div>
+      <div class="rv">
+        <h3>Ponte a prueba: ¿hay cambio de contexto?</h3>
+        <div class="quiz" id="quiz"></div>
+        <p class="score" id="score">Aciertos: 0 de 8</p>
+      </div>
+    </div>
+
+    <div class="measure rv" id="measure">
+      <h3>Medido en un computador real</h3>
+      <p style="margin:0;max-width:74ch">Un Core i3-10110U con Linux. Un programa que giró 2 segundos sin parar, y después durmió 500 veces. Datos del trabajo «Procesamiento de interrupciones».</p>
+      <div class="mrow"><span>Interrupciones por segundo</span><div class="track"><div class="fill m" style="--w:96%"></div></div><output>≈ 3 900</output></div>
+      <div class="mrow"><span>Cambios de contexto por segundo</span><div class="track"><div class="fill" style="--w:100%"></div></div><output>≈ 4 100</output></div>
+      <div class="mrow"><span>Cambios involuntarios (2 s sin parar)</span><div class="track"><div class="fill c" style="--w:42%"></div></div><output>208</output></div>
+      <div class="mrow"><span>Cambios voluntarios (500 <code>sleep</code>)</span><div class="track"><div class="fill c" style="--w:100%"></div></div><output>500</output></div>
+      <p style="margin:0;max-width:74ch">Sin pedirlo, al proceso le quitaron la CPU 208 veces en 2 segundos (unas 104 por segundo): fue el temporizador. Cuando él mismo pidió dormir, hubo exactamente 500 cambios <em>voluntarios</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 MEMORIA ================= -->
+<section class="band" id="mem" aria-labelledby="h-mem">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-mem" class="wipe rv">La pirámide de la <em>memoria</em></h2>
+      <p class="lede rv">Queremos memoria rápida, enorme y barata. No existe. Lo que existe son varias memorias apiladas: poquita y veloz arriba, abundante y lenta abajo, y trucos para que parezca que tenemos lo mejor de todo.</p>
+    </div>
+
+    <div class="pyr-wrap rv">
+      <div>
+        <div class="pyr" id="pyr" role="group" aria-label="Niveles de memoria"></div>
+        <div class="pyr-axis" aria-hidden="true"><span>▲ más rápida · más cara · menos capacidad</span></div>
+      </div>
+      <div class="panel cut lv" id="lv" aria-live="polite"></div>
+    </div>
+
+    <div class="chart-card rv">
+      <h3>Mide tú: ¿cuánto tarda una lectura?</h3>
+      <p class="muted" style="margin:0;max-width:72ch">Un programa recorre bloques de memoria de distinto tamaño. Mientras el bloque cabe en la caché, es rapidísimo; al rebasarla, la latencia da un escalón. Datos medidos en el equipo del autor.</p>
+      <svg id="chart" viewBox="0 0 800 340" role="img" aria-label="Gráfica de latencia por tamaño de bloque, con escalones en L1, L2, L3 y RAM"></svg>
+      <label class="sr" for="sizeRange">Tamaño del bloque</label>
+      <input type="range" id="sizeRange" min="0" max="9" step="1" value="0">
+      <div class="readout">
+        <div><label>Tamaño del bloque</label><output id="oSize">4 KiB</output></div>
+        <div><label>Latencia por lectura</label><output id="oLat">2.0 ns</output></div>
+        <div><label>Nivel que domina</label><output id="oLvl" class="lvl">L1</output></div>
+      </div>
+      <p class="muted" style="margin:0;max-width:72ch">La RAM resultó unas <b style="color:var(--yellow)">80 veces más lenta</b> que la L1. Importan la forma y las proporciones, no los números exactos: la frecuencia de la CPU varía y había otros procesos corriendo.</p>
+    </div>
+
+    <div class="lab">
+      <div class="panel cut rv">
+        <h3>Localidad: por filas o por columnas</h3>
+        <p class="muted" style="margin:0">Una matriz se guarda fila tras fila. Cada fila de aquí es una «línea de caché»: cuando traes un dato, vienen sus vecinos gratis. Mini-caché de 4 líneas.</p>
+        <div class="grid-loc" id="loc" aria-hidden="true"></div>
+        <div class="btn-row"><button class="btn btn--sm" id="locRow" type="button">Por filas</button><button class="btn btn--sm btn--hot" id="locCol" type="button">Por columnas</button></div>
+        <div class="loc-read" style="margin-top:12px"><div>Lecturas<b id="lAcc">0</b></div><div>Fallos (miss)<b id="lMiss">0</b></div><div>Aciertos (hit)<b id="lHit">0</b></div></div>
+        <p class="muted" style="margin:12px 0 0;font-size:0.9688rem">En el equipo real, sumar una matriz de 8192×8192 por columnas fue <b style="color:var(--yellow)">entre 16 y 28 veces más lento</b> que por filas: mismas sumas, distinto orden.</p>
+      </div>
+      <div class="panel cut panel--sun rv">
+        <h3>Tiempo medio de acceso</h3>
+        <p class="muted" style="margin:0">Dos niveles: el 1 tarda 0.1 µs y el 2 tarda 1 µs. ¿Qué tan seguido el dato está en el nivel 1 (tasa de aciertos)?</p>
+        <div class="formula">T = H · T₁ + (1 − H) · (T₁ + T₂)</div>
+        <label class="sr" for="hit">Tasa de aciertos</label>
+        <input type="range" id="hit" min="0" max="100" step="1" value="95">
+        <div class="amat-out" id="amat">0.15 µs</div>
+        <div class="amat-bar" aria-hidden="true"><i id="amatBar"></i><b style="left:100%"></b></div>
+        <p class="muted" style="margin:0" id="amatTxt">Con 95 % de aciertos, el promedio es solo un 50 % más lento que el nivel 1.</p>
+      </div>
+    </div>
+
+    <div class="pf rv">
+      <h3>Cuando el dato no está en RAM: un fallo de página</h3>
+      <p class="muted" style="margin:0;max-width:74ch">Este recorrido junta todo lo anterior: una excepción, un cambio de contexto y una interrupción en una sola operación.</p>
+      <ol>
+        <li>La CPU ve que la página no está en RAM y lanza una excepción <em class="i">interrupción</em></li>
+        <li>El núcleo comprueba que la dirección sea legal (si no, mata al proceso).</li>
+        <li>Busca un marco libre; si no hay, desaloja una página «víctima».</li>
+        <li>Ordena leer la página del disco y bloquea al proceso. <em class="c">cambio de contexto</em></li>
+        <li>El disco termina y avisa con una <em class="i">interrupción</em> que despierta al proceso.</li>
+        <li>Se actualiza la tabla de páginas y la instrucción que falló se vuelve a ejecutar. Ahora sí hay acierto.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 OSI ================= -->
+<section class="band band--alt" id="osi" aria-labelledby="h-osi">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-osi" class="wipe rv">Modelo OSI: siete <em>sobres</em> para un mensaje</h2>
+      <p class="lede rv">Cuando mandas un mensaje por internet, no viaja desnudo. Cada capa lo mete en un sobre nuevo con su propia dirección y sus propias instrucciones. Al llegar, cada capa abre solo su sobre. La ISO creó este modelo en 1977 para que equipos de distintos fabricantes pudieran entenderse.</p>
+    </div>
+
+    <div class="osi-lab rv">
+      <div>
+        <ol class="osi-stack" id="osiStack" aria-label="Capas OSI"></ol>
+      </div>
+      <div class="panel cut panel--sun">
+        <div class="osi-form">
+          <label for="osiMsg">Escribe un mensaje</label>
+          <input type="text" id="osiMsg" value="hola mundo" maxlength="28" autocomplete="off" spellcheck="false">
+          <div class="btn-row">
+            <button class="btn btn--sm" id="osiSend" type="button">Enviar</button>
+            <button class="btn btn--sm btn--ghost" id="osiNext" type="button">Siguiente capa</button>
+            <button class="btn btn--sm btn--ghost" id="osiReset" type="button">Reiniciar</button>
+          </div>
+        </div>
+        <div class="pkt-wrap">
+          <div class="pkt-dir" id="pktDir">listo para enviar</div>
+          <div class="pkt" id="pkt"></div>
+          <div class="pkt-name" id="pktName">DATOS</div>
+          <p class="pkt-note" id="pktNote" aria-live="polite">Pulsa «Enviar» y mira cómo cada capa envuelve tu mensaje.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="scroll-hint">Desliza la tabla → para ver todas las columnas</p>
+    <div class="osi-tbl-wrap rv"><table class="osi-tbl">
+      <thead><tr><th>#</th><th>Capa</th><th>Qué hace</th><th>Unidad</th><th>Ejemplos</th></tr></thead>
+      <tbody id="osiTbl"></tbody>
+    </table></div>
+
+    <div class="osi-extra">
+      <div class="rv">
+        <h3>OSI frente a TCP/IP</h3>
+        <p>OSI es el mapa teórico de siete capas. Internet, en la práctica, funciona con TCP/IP, que tiene cuatro. Perdió la «guerra de protocolos» como estándar real, pero ganó como lenguaje: los técnicos siguen diciendo «es un problema de capa 2».</p>
+        <div class="map">
+          <div class="t" style="--r:3">Aplicación</div><div>7 Aplicación</div><div>6 Presentación</div><div>5 Sesión</div>
+          <div class="t">Transporte</div><div>4 Transporte</div>
+          <div class="t">Internet</div><div>3 Red</div>
+          <div class="t" style="--r:2">Acceso a la red</div><div>2 Enlace</div><div>1 Física</div>
+        </div>
+      </div>
+      <div class="rv">
+        <h3>Diagnosticar por capas</h3>
+        <p>La mejor utilidad del modelo: encontrar fallas yendo de abajo hacia arriba.</p>
+        <ol style="margin:0;padding-left:1.2em">
+          <li style="margin-bottom:6px"><b>Capa 1:</b> ¿está conectado el cable o el Wi-Fi?</li>
+          <li style="margin-bottom:6px"><b>Capa 2:</b> ¿ves otros equipos de tu red local?</li>
+          <li style="margin-bottom:6px"><b>Capa 3:</b> ¿haces <code>ping</code> a una IP externa?</li>
+          <li style="margin-bottom:6px"><b>Capa 4:</b> ¿está abierto el puerto del servicio?</li>
+          <li><b>Capa 7:</b> ¿la aplicación responde bien?</li>
+        </ol>
+        <p class="muted" style="margin:12px 0 0">Y la broma clásica: la «capa 8» es el usuario.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 ACTIVE DIRECTORY ================= -->
+<section class="band" id="ad" aria-labelledby="h-ad">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-ad" class="wipe rv">Active Directory: levantar un <em>dominio</em></h2>
+      <p class="lede rv">Una empresa con cien computadoras no puede crear usuarios y reglas máquina por máquina. Active Directory es una libreta central: un servidor guarda quién existe, qué equipos hay y qué puede hacer cada quien. Esta es la práctica real que hicimos, con sus tropiezos.</p>
+    </div>
+
+    <div class="duo rv" style="margin-top:0;margin-bottom:clamp(24px,3vw,40px)">
+      <div class="panel cut">
+        <h3>Tres servicios, tres oficios</h3>
+        <ul>
+          <li><span class="term">DNS</span>: la agenda que traduce nombres (<code>gtavi.com</code>) a direcciones IP.</li>
+          <li><span class="term">DHCP</span>: el que reparte direcciones IP a los equipos que se conectan, sin que nadie las teclee.</li>
+          <li><span class="term">GPO</span> (directivas de grupo): reglas que se aplican solas a usuarios o equipos.</li>
+        </ul>
+      </div>
+      <div class="panel cut panel--hot">
+        <h3>Así habla DHCP</h3>
+        <ol style="margin:0;padding-left:1.2em">
+          <li><b>Discover</b>: el cliente grita «¿hay un servidor DHCP?».</li>
+          <li><b>Offer</b>: el servidor ofrece una dirección.</li>
+          <li><b>Request</b>: el cliente dice «esa quiero».</li>
+          <li><b>ACK</b>: el servidor la confirma y le da su DNS.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="panel cut rv">
+      <div class="topo">
+        <div class="node">
+          <h4>Servidor</h4>
+          <ul><li>Windows Server 2008</li><li>controlador de dominio</li><li><b>IP</b> 192.168.100.1</li><li><b>Dominio</b> gtavi.com</li><li>DNS + DHCP</li></ul>
+        </div>
+        <div class="wire" id="wire"><span>red interna de VirtualBox</span><div class="pkt-fly" id="pktFly"></div></div>
+        <div class="node">
+          <h4>Cliente</h4>
+          <ul><li>Windows XP</li><li>equipo <b>PRUEBA</b></li><li><b>IP</b> <span id="xpIp">sin asignar</span></li><li>ámbito .2 a .254</li></ul>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:16px"><button class="btn btn--sm" id="dhcpBtn" type="button">Conectar el cliente</button></div>
+      <div class="dhcp-say" id="dhcpSay" aria-live="polite">Pulsa el botón: el cliente XP acaba de encenderse y no tiene IP.</div>
+    </div>
+
+    <div class="order rv" id="order" role="group" aria-label="Pasos de la práctica"></div>
+    <div class="panel cut order-detail rv" id="orderDetail" aria-live="polite"></div>
+
+    <div class="inc rv">
+      <h3 style="margin-bottom:12px">Lo que salió mal (y cómo se arregló)</h3>
+      <details>
+        <summary>Error 0x80070005 al configurar DHCP</summary>
+        <div class="body">
+          <p><b>Qué se vio</b>«Acceso denegado» al terminar de instalar y al autorizar el servidor.</p>
+          <p><b>Causa</b>Un servidor DHCP en un dominio debe <em>autorizarse</em>, y solo un miembro de «Administradores de empresas» puede hacerlo. La sesión era de un usuario sin esos grupos.</p>
+          <p><b>Solución</b>Entrar con la cuenta Administrador del dominio, abrir la consola DHCP «como administrador» y pulsar Autorizar. Si hace falta, reparar los grupos:</p>
+          <pre>netsh dhcp add securitygroups
+net stop dhcpserver
+net start dhcpserver</pre>
+        </div>
+      </details>
+      <details>
+        <summary>El cliente XP se quedó con una IP 169.254.x.x</summary>
+        <div class="body">
+          <p><b>Qué se vio</b><code>ipconfig /renew</code> no podía contactar al servidor DHCP.</p>
+          <p><b>Causa</b>El DHCP aún no estaba autorizado ni tenía el ámbito activo. Una IP 169.254 es lo que Windows se inventa cuando nadie le responde.</p>
+          <p><b>Solución</b>Autorizar el servidor, activar el ámbito y comprobar que ambas máquinas estuvieran en la misma red interna.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Las GPO aparecían como «Denegado (Seguridad)»</summary>
+        <div class="body">
+          <p><b>Qué se vio</b><code>gpresult</code> mostraba las tres directivas filtradas por seguridad.</p>
+          <p><b>Causa</b>Las directivas de usuario se aplican según el <em>usuario</em>, no el equipo, y la sesión aún no tenía la pertenencia al grupo del filtrado.</p>
+          <p><b>Solución</b>Confirmar que el usuario era miembro del grupo y cerrar e iniciar sesión de nuevo en el XP.</p>
+        </div>
+      </details>
+      <details>
+        <summary>La directiva del símbolo del sistema no bloqueaba <code>cmd.exe</code></summary>
+        <div class="body">
+          <p><b>Causa</b>En esta directiva, <em>habilitarla</em> es lo que impide el acceso. Estaba mal configurada y la sesión no se había reiniciado.</p>
+          <p><b>Solución</b>Dejarla en «Habilitada» y reiniciar la sesión. El Administrador de tareas ya se bloqueaba con otra GPO, lo que probó que el filtrado era correcto.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Directiva del papel tapiz que no hacía nada</summary>
+        <div class="body"><p><b>Causa</b>Se escribió solo un nombre de archivo.</p><p><b>Solución</b>La directiva exige una <em>ruta completa</em>, local (<code>C:\WINDOWS\Web\Wallpaper\…</code>) o de red (<code>\\servidor\recurso\imagen.jpg</code>), con permiso de lectura para los usuarios.</p></div>
+      </details>
+      <details>
+        <summary>Avisos de IPv6 y de delegación DNS durante la promoción</summary>
+        <div class="body"><p>Ambos son esperados. El de IPv6 se refiere al adaptador dinámico, no al IPv4 estático, y la red usa solo IPv4. El de delegación aparece porque es el primer controlador de un bosque nuevo y no existe una zona padre. En los dos casos se continuó con «Sí».</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= PIE ================= -->
+<footer class="band band--yellow foot" id="fuentes">
+  <div class="wrap">
+    <h2>Fuentes y <em>descargas</em></h2>
+    <p class="lede" style="margin-bottom:28px">Todo lo que ves nace de ocho trabajos de investigación en LaTeX. Descárgalos para leer el detalle completo, con sus referencias.</p>
+    <ul class="pdfs">
+      <li><a href="pdf/esquema_sistema_computo.pdf">Esquema del sistema de cómputo<small>capas, máquinas virtuales, privilegios</small></a></li>
+      <li><a href="pdf/modelo_von_neumann.pdf">Arquitectura de Von Neumann<small>componentes, cuello de botella, Harvard</small></a></li>
+      <li><a href="pdf/ciclo_instruccion.pdf">Ciclo de instrucción<small>registros, PC, traza paso a paso</small></a></li>
+      <li><a href="pdf/interrupciones.pdf">Interrupciones<small>tipos, vectores, prioridades</small></a></li>
+      <li><a href="pdf/procesamiento_interrupciones.pdf">Procesamiento de interrupciones<small>12 pasos, cambio de contexto, mediciones</small></a></li>
+      <li><a href="pdf/jerarquia_memorias.pdf">Jerarquía de memorias<small>caché, memoria virtual, mediciones</small></a></li>
+      <li><a href="pdf/modelo_osi.pdf">Modelo OSI<small>siete capas, encapsulamiento, TCP/IP</small></a></li>
+      <li><a href="pdf/bitacora_active_directory.pdf">Bitácora de Active Directory<small>DNS, DHCP, GPO e incidencias</small></a></li>
+    </ul>
+    <ol class="refs">
+      <li>Stallings, W. <em>Organización y arquitectura de computadores</em>. Pearson.</li>
+      <li>Tanenbaum, A. S. <em>Sistemas operativos modernos</em>. Pearson.</li>
+      <li>Tanenbaum, A. S. y Wetherall, D. <em>Redes de computadoras</em>, 5.ª ed. Pearson.</li>
+      <li>Silberschatz, A., Galvin, P. B. y Gagne, G. <em>Fundamentos de sistemas operativos</em>. Wiley.</li>
+      <li>Patterson, D. A. y Hennessy, J. L. <em>Estructura y diseño de computadores</em>. Reverté.</li>
+      <li>Love, R. <em>Linux Kernel Development</em>. Addison-Wesley.</li>
+      <li>Zimmermann, H. (1980). OSI Reference Model. <em>IEEE Trans. on Communications</em>.</li>
+      <li>ISO/IEC 7498-1 (1994). <em>Open Systems Interconnection, Basic Reference Model</em>.</li>
+    </ol>
+    <div class="credit"><span>Investigaciones y mediciones: Angel Manuel Ruvalcaba García</span><span>Plataformas Operativas · CUCEA · Universidad de Guadalajara</span><span>Mediciones: Intel Core i3-10110U, 7.6 GiB, NVMe</span></div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cpu.js"></script>
+<script src="js/irq.js"></script>
+<script src="js/mem.js"></script>
+<script src="js/osi.js"></script>
+</body>
+</html>
